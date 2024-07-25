@@ -1,0 +1,1 @@
+O projeto tem como objetivo utilizar Kubernetes para gerenciar a aplicação, fornecendo escalabilidade, alta disponibilidade e fácil gerenciamento de containers. 
