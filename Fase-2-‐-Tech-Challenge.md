@@ -49,7 +49,4 @@ A collection completa do Postman está acessível em: [INSERIR O LINK DEPOIS DO 
 2. Inicie o Minikube com o comando `minikube start`. Nesta etapa, lembre-se de ter o Docker Desktop instalado e fazer a instalação do minikube também.
 3. Verifique se o pod está disponível com ´kubectl get pods´
 4. Rodar o arquivo de configuração da API com o comando: `kubectl apply -f .\mctech-api.yaml`, aguarde e verifique se o pod está disponível com o comando anterior
-5. Agora acessaremos os serviços da aplicação com o comando: `minikube service mctechapi-svc`
-
-
-
+5. Agora acessaremos os serviços da aplicação com o comando: `minikube service mctechapi-svc`. Aqui disponibilizará um link para acesso as API´s na qual poderão ser testadas e a documentação destas em: `http://localhost:60399/swagger/`
