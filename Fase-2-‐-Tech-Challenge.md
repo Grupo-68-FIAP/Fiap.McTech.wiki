@@ -48,5 +48,5 @@ A collection completa do Postman está acessível em: [INSERIR O LINK DEPOIS DO 
 1. Clone o repositório do projeto. 
 2. Inicie o Minikube com o comando `minikube start`. Nesta etapa, lembre-se de ter o Docker Desktop instalado e fazer a instalação do minikube também.
 3. Verifique se o pod está disponível com `kubectl get pods`
-4. Acesse a pasta kubernetes e execute os arquivos de configuração do banco de dados e da API com os comandos, respectivamente: `kubectl apply -f .\mctech-db.yaml` e `kubectl apply -f .\mctech-api.yaml`. Aguarde e verifique se os pods estão disponíveis com o comando anterior
+4. Acesse a pasta kubernetes e execute os arquivos de configuração do banco de dados e da API com os comandos, respectivamente: `kubectl apply -f .\mctech-db.yml` e `kubectl apply -f .\mctech-api.yml`. Aguarde e verifique se os pods estão disponíveis com o comando anterior
 5. Agora disponibilizaremos o serviço da aplicação com o comando: `minikube service mctechapi-svc`. A saída do console apresentará um link para acesso à API, na qual os endpoints poderão ser testados e a sua documentação verificada. O link será algo parecido com: `http://127.0.0.1:60399`. Alterar a porta para aquela gerada pelo minikube e adicionar `/swagger` ao fim do endereço. No browser, portanto, deve ficar algo assim: `http://127.0.0.1:60399/swagger`
