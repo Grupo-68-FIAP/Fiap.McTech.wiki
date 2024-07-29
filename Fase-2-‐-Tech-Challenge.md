@@ -1,1 +1,30 @@
-O projeto tem como objetivo utilizar Kubernetes para gerenciar a aplicação, fornecendo escalabilidade, alta disponibilidade e fácil gerenciamento de containers. 
+O projeto FIAP McTech visa desenvolver uma aplicação escalável e de fácil manutenção que facilite a gestão de pedidos e autoatendimento em restaurantes. A arquitetura limpa é uma abordagem aplicada neste projeto útil para organizar e estruturar o código de forma que ele seja escalável, flexível e fácil de manter. A seguir, detalhamos a estrutura do projeto, as camadas envolvidas e como cada uma delas contribui para um sistema robusto e de alta qualidade.
+
+## Arquitetura
+
+### Requisitos do Negócio
+O sistema deve:
+
+* Gerenciar clientes, produtos, pedidos e pagamentos de forma eficiente.
+* Ser flexível e escalável para suportar futuras expansões.
+* Integrar-se com serviços externos, como o Mercado Pago, para processar pagamentos.
+* Manter um código fácil de manter e evoluir, seguindo os princípios da arquitetura limpa.
+
+### Requisitos de Infraestrutura
+
+Para a infraestrutura, optamos por utilizar o Minikube para simular um ambiente Kubernetes localmente. A escolha de Minikube facilita o desenvolvimento e testes locais antes de migrar para um ambiente de produção em nuvens como AKS, EKS ou GKE.
+
+### Estrutura do Projeto
+O projeto FIAP McTech é dividido em várias camadas, cada uma com uma responsabilidade específica. Essa divisão clara facilita a manutenção e evolução do sistema, além de permitir que diferentes partes do código sejam desenvolvidas e testadas de forma independente. Essas camadas são:
+
+- **Domínio:** Núcleo do projeto com lógica de negócio, incluindo entidades, enums, exceções, interfaces e objetos de valor.
+- **Aplicação:** Intermediário entre o domínio e camadas superiores, com controladores e casos de uso.
+- **API:** Interface de comunicação com o exterior, gerenciando requisições e módulos de comunicação.
+- **Infraestrutura:** Interações com recursos externos, especialmente bancos de dados, incluindo repositórios e contextos de banco de dados.
+- **Serviço:** Integrações com serviços externos, como Mercado Pago e gerenciamento de regras.
+- **Injeção de Dependência e Registro:** Configuração e registro de dependências e serviços para injeção onde necessário.
+- **Testes unitários**: Os testes unitários rigorosos cobrem todas as camadas, garantindo a integridade e confiabilidade do sistema. Exemplos de testes incluem a validação da geração de códigos QR e a verificação das regras de negócio implementadas.
+
+![Arquitetura do Projeto Fiap McTech](https://github.com/user-attachments/assets/a9d9e5e4-46c9-4c6f-9a58-c8dd113d4382)
+
+
