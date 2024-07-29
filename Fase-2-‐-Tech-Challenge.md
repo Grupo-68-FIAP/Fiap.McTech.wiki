@@ -27,9 +27,9 @@ O projeto FIAP McTech é dividido em várias camadas, cada uma com uma responsab
 
 ![Arquitetura do Projeto Fiap McTech](https://github.com/user-attachments/assets/a9d9e5e4-46c9-4c6f-9a58-c8dd113d4382)
 
-## Configuração e Execução do Projeto
+## Configuração do Projeto em Kubernetes
 
-O projeto inclui uma pasta `kubernetes` com arquivos YAML para implantar a aplicação (kubernetes/mctech-api.yml) e o banco de dados (kubernetes/mctech-db.yml).
+Como descrito na seção de infraestrutura, optamos por utilizar o Minikube para criar um ambiente Kubernetes local. Para esta configuração, o projeto inclui uma pasta "kubernetes" com arquivos YAML para implantar a aplicação (kubernetes/mctech-api.yml) e o banco de dados (kubernetes/mctech-db.yml).
 
 ### Configuração do Banco de Dados
 
@@ -38,3 +38,18 @@ Define volumes persistentes, armazena credenciais criptografadas em `Secrets`, g
 ### Configuração da API
 
 Usa `Secrets` e `ConfigMaps` para variáveis, puxa a imagem da aplicação do GitHub, define portas de acesso, utiliza probes de Liveness e Readiness, otimiza desempenho com limites de memória e CPU, distribui requisições com Service NodePort, e escala os Pods com HPA conforme a demanda.
+
+## Collection de APIs
+
+A collection completa do Postman está acessível em: [INSERIR O LINK DEPOIS DO MERGE DA DEVELOP].
+
+## Guia de Execução do Projeto
+
+1. Clone o repositório do projeto. 
+2. Inicie o Minikube com o comando `minikube start`. Nesta etapa, lembre-se de ter o Docker Desktop instalado e fazer a instalação do minikube também.
+3. Verifique se o pod está disponível com ´kubectl get pods´
+4. Rodar o arquivo de configuração da API com o comando: `kubectl apply -f .\mctech-api.yaml`, aguarde e verifique se o pod está disponível com o comando anterior
+5. Agora acessaremos os serviços da aplicação com o comando: `minikube service mctechapi-svc`
+
+
+
