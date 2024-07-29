@@ -1,1 +1,1 @@
-Welcome to the Fiap.McTech wiki!
+Boas vindas à Wiki do Fiap McTech! As documentações dos tech challenges estarão disponíveis aqui.
