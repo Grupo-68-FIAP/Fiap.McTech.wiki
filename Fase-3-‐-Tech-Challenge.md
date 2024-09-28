@@ -15,7 +15,7 @@ O **Microsoft SQL Server** foi escolhido como a plataforma de banco de dados par
 ## Modelagem de Dados e Melhorias
 Para modelar o banco de dados, utilizamos o conceito de entidades e relacionamentos. O objetivo foi criar uma estrutura que reflita corretamente as funcionalidades principais do sistema, como o gerenciamento de produtos, identificação de clientes e processamento de pedidos. Abaixo estão as principais entidades e suas relações:
 
-[IMAGEM DO MER]
+![MER do Fiap McTech](https://github.com/Grupo-68-FIAP/Fiap.McTech/blob/feature/ajustes-fase3/mer-fiap-mctech.jpg)
 
 - Entidade Client (Clientes):
 Atributos: CPF, Nome, E-mail, Telefone.
@@ -25,34 +25,21 @@ Entidade Products (Produtos):
 Atributos: ID do Produto (PK), Nome, Descrição, Preço, Categoria.
 Justificativa: Cada produto no sistema deve ter um identificador único, além de informações essenciais para que seja corretamente exibido e filtrado pelos clientes. A categorização facilita a navegação pelos produtos.
 
-- Entidade Pedido:
+- Entidade Order (Pedido):
 
 Atributos: ID do Pedido (PK), Data, Status, Total.
 Relacionamentos: Um pedido está associado a um cliente e a uma lista de produtos.
 Justificativa: A tabela de pedidos é a chave do sistema, armazenando o histórico de transações e permitindo que os administradores rastreiem as operações de forma eficiente. O relacionamento com a tabela de produtos é necessário para identificar quais itens compõem cada pedido.
 
-- Tabela de Produtos do Pedido:
+- Tabela de OrderItems (Produtos do Pedido):
 
 Atributos: ID do Pedido, ID do Produto, Quantidade.
 Justificativa: Esta tabela serve para modelar o relacionamento muitos para muitos entre pedidos e produtos, permitindo que um pedido contenha vários produtos, e que cada produto possa ser parte de diversos pedidos.
 
-- Entidade Categoria:
-
-Atributos: ID da Categoria (PK), Nome.
-Justificativa: A categorização dos produtos torna o sistema mais organizado e acessível, facilitando a busca por produtos semelhantes.
-Implementação das Melhores Práticas de Modelagem
-A modelagem de dados seguiu as melhores práticas de banco de dados relacional para garantir a integridade referencial e o desempenho do sistema. Entre as melhorias implementadas, destacam-se:
-
-Chaves Primárias e Estrangeiras: Para garantir a integridade referencial entre as tabelas, cada entidade possui uma chave primária bem definida, e as chaves estrangeiras foram implementadas onde necessário para garantir que os relacionamentos entre tabelas sejam respeitados. Por exemplo, o relacionamento entre "Pedidos" e "Produtos" é modelado pela tabela intermediária “Produtos do Pedido”, que contém as chaves estrangeiras de ambas as tabelas.
-
-Constraints de Not Null e Unique: Definimos constraints de NOT NULL para campos essenciais, como CPF, Nome do Produto e Preço, garantindo que nenhum dado crítico seja omitido durante as operações. Além disso, o CPF foi marcado como UNIQUE, para impedir a duplicação de clientes no sistema.
-Constraints de Not Null e Unique: Definimos constraints de NOT NULL para campos essenciais, como CPF, Nome do Produto e Preço, garantindo que nenhum dado crítico seja omitido durante as operações. Além disso, o CPF foi marcado como UNIQUE, para impedir a duplicação de clientes no sistema.
-
-Índices: Criamos índices para os campos que são frequentemente utilizados em buscas, como Categoria e Nome do Produto, de modo a acelerar as consultas no banco de dados. Para consultas envolvendo pedidos, também criamos índices sobre o ID do Cliente, permitindo um acesso mais rápido ao histórico de pedidos de um determinado cliente.
 
 ## Justificativa da Escolha pela Arquitetura Relacional
 
-Optar por um banco de dados relacional, como o SQL Server, é a escolha mais adequada para o sistema McTech, considerando os requisitos de integridade e consistência das informações que o sistema deve garantir. Diferentemente de bases de dados NoSQL, que priorizam flexibilidade e escalabilidade horizontal, o sistema relacional oferece controle rigoroso sobre transações e a integridade referencial entre os dados.
+Optar por um banco de dados relacional, como o SQL Server, é a escolha mais adequada para o sistema do Fiap McTech, considerando os requisitos de integridade e consistência das informações que o sistema deve garantir. Diferentemente de bases de dados NoSQL, que priorizam flexibilidade e escalabilidade horizontal, o sistema relacional oferece controle rigoroso sobre transações e a integridade referencial entre os dados.
 
 Ademais, a escolha do SQL Server também foi motivada pelo suporte nativo a práticas de segurança, backups automáticos e facilidade de integração com ambientes .NET, o que simplifica o desenvolvimento, testes e manutenção do sistema como um todo.
 
