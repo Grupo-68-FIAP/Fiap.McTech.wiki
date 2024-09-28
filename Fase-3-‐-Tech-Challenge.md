@@ -43,8 +43,6 @@ Justificativa: A categorização dos produtos torna o sistema mais organizado e 
 Implementação das Melhores Práticas de Modelagem
 A modelagem de dados seguiu as melhores práticas de banco de dados relacional para garantir a integridade referencial e o desempenho do sistema. Entre as melhorias implementadas, destacam-se:
 
-Normalização: Aplicamos a normalização até a terceira forma normal (3NF), assegurando que não haja duplicidade de dados e que as dependências funcionais estejam corretamente distribuídas entre as tabelas. Isso minimiza a redundância de informações e facilita futuras expansões do sistema.
-
 Chaves Primárias e Estrangeiras: Para garantir a integridade referencial entre as tabelas, cada entidade possui uma chave primária bem definida, e as chaves estrangeiras foram implementadas onde necessário para garantir que os relacionamentos entre tabelas sejam respeitados. Por exemplo, o relacionamento entre "Pedidos" e "Produtos" é modelado pela tabela intermediária “Produtos do Pedido”, que contém as chaves estrangeiras de ambas as tabelas.
 
 Constraints de Not Null e Unique: Definimos constraints de NOT NULL para campos essenciais, como CPF, Nome do Produto e Preço, garantindo que nenhum dado crítico seja omitido durante as operações. Além disso, o CPF foi marcado como UNIQUE, para impedir a duplicação de clientes no sistema.
