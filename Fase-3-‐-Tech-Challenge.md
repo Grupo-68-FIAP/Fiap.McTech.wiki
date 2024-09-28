@@ -17,25 +17,19 @@ Para modelar o banco de dados, utilizamos o conceito de entidades e relacionamen
 
 ![MER do Fiap McTech](https://github.com/Grupo-68-FIAP/Fiap.McTech/blob/feature/ajustes-fase3/mer-fiap-mctech.jpg)
 
-- Entidade Client (Clientes):
-Atributos: CPF, Nome, E-mail, Telefone.
-Justificativa: A identificação do cliente via CPF é essencial para garantir a autenticidade e evitar duplicidade de registros. Além disso, informações como nome e e-mail são obrigatórias para a comunicação com o cliente.
+1. Products: Representa os produtos oferecidos, com atributos como Name, Value, Description, Image, Category e timestamps (CreatedDate, UpdatedDate). A relação primária é com OrderItems e CartItems.
+2. Clients: Armazena informações dos clientes, como Name, Cpf, Email, com timestamps. Está relacionada diretamente com Orders, CartClients e Payments.
+3. Orders: Representa um pedido, com o total (TotalAmount) e seu status (Status). Está relacionado a OrderItems e Clients.
+4. OrderItems: Conecta um produto a um pedido, com atributos como ProductName, Price, Quantity.
+5. CartClients: Conecta clientes ao carrinho de compras, com AllValue representando o valor total do carrinho.
+6. CartItems: Relaciona produtos ao carrinho de clientes, com a quantidade e os timestamps de criação/atualização.
+7. Payments: Relaciona um cliente e pedido ao pagamento, com informações como Method, Status, Notes, BillingName, BillingCnpj, entre outros.
 
-Entidade Products (Produtos):
-Atributos: ID do Produto (PK), Nome, Descrição, Preço, Categoria.
-Justificativa: Cada produto no sistema deve ter um identificador único, além de informações essenciais para que seja corretamente exibido e filtrado pelos clientes. A categorização facilita a navegação pelos produtos.
-
-- Entidade Order (Pedido):
-
-Atributos: ID do Pedido (PK), Data, Status, Total.
-Relacionamentos: Um pedido está associado a um cliente e a uma lista de produtos.
-Justificativa: A tabela de pedidos é a chave do sistema, armazenando o histórico de transações e permitindo que os administradores rastreiem as operações de forma eficiente. O relacionamento com a tabela de produtos é necessário para identificar quais itens compõem cada pedido.
-
-- Tabela de OrderItems (Produtos do Pedido):
-
-Atributos: ID do Pedido, ID do Produto, Quantidade.
-Justificativa: Esta tabela serve para modelar o relacionamento muitos para muitos entre pedidos e produtos, permitindo que um pedido contenha vários produtos, e que cada produto possa ser parte de diversos pedidos.
-
+### Entidades Principais
+* Clientes (Clients): Identificamos que "Clients" tem um papel central e pode se conectar com "Pedidos" (Orders) e "Pagamentos" (Payments). A chave primária é o Id.
+* Produtos (Products): Representa todos os produtos disponíveis, conectando-se a "Itens do Pedido" (OrderItems) e "Itens do Carrinho" (CartItems).
+* Pedidos (Orders): Reflete o que é comprado, com conexão direta a "Itens do Pedido" e "Clientes".
+* Pagamentos (Payments): Define o relacionamento financeiro, vinculado a um cliente e a um pedido.
 
 ## Justificativa da Escolha pela Arquitetura Relacional
 
