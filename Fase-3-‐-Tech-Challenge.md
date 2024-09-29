@@ -17,21 +17,13 @@ Para modelar o banco de dados, utilizamos o conceito de entidades e relacionamen
 
 1. **Products (Products)**: Representa os produtos oferecidos, com atributos como Name, Value, Description, Image, Category e timestamps (CreatedDate, UpdatedDate). A relação primária é com OrderItems e CartItems.
 2. **Clients (Clients)**: Armazena informações dos clientes, como Name, Cpf, Email, com timestamps. Está relacionada diretamente com Orders, CartClients e Payments.
-3. **Orders (Pedidos)**: Representa um pedido, com o total (TotalAmount) e seu status (Status). Está relacionado a OrderItems e Clients.
+3. **Orders (Pedidos)**: Representa um pedido, com o total (TotalAmount) e seu status (Status). Está relacionado a OrderItems e com Clients, mas não obrigatoriamente.
 4. **OrderItems (Itens do Pedido)**: Conecta um produto a um pedido, com atributos como ProductName, Price, Quantity.
-5. **CartClients (Carrinho)**: Conecta clientes ao carrinho de compras, com AllValue representando o valor total do carrinho.
+5. **CartClients (Carrinho)**: Representa o carrinho de compras de um cliente antes de finalizar o pedido. O carrinho possui um valor total (allValue) e relaciona-se com os CartItems, Clients (mas não obrigatório) e Order, quando pago.
 6. **CartItems (Itens do Carrinho)**: Relaciona produtos ao carrinho de clientes, com a quantidade e os timestamps de criação/atualização.
 7. **Payments (Pagamentos)**: Relaciona um cliente e pedido ao pagamento, com informações como Method, Status, Notes, BillingName, BillingCnpj, entre outros.
 
 ![MER do Fiap McTech](https://github.com/Grupo-68-FIAP/Fiap.McTech/blob/feature/ajustes-fase3/mer-fiap-mctech.jpg)
-
-
-### Entidades Principais
-
-* **Clientes (Clients)**: Identificamos que "Clients" tem um papel central e pode se conectar com "Pedidos" (Orders) e "Pagamentos" (Payments). A chave primária é o Id.
-* **Produtos (Products)**: Representa todos os produtos disponíveis, conectando-se a "Itens do Pedido" (OrderItems) e "Itens do Carrinho" (CartItems).
-* **Pedidos (Orders)**: Reflete o que é comprado, com conexão direta a "Itens do Pedido" e "Clientes".
-* **Pagamentos (Payments)**: Define o relacionamento financeiro, vinculado a um cliente e a um pedido.
 
 ## Justificativa da Escolha pela Arquitetura Relacional
 
