@@ -6,7 +6,7 @@ O McTech é um sistema de gerenciamento de pedidos para restaurantes, desenvolvi
 ## Escolha do Banco de Dados
 O **Microsoft SQL Server** foi escolhido como a plataforma de banco de dados para o McTech por uma série de fatores que o tornam adequado ao cenário proposto:
 
-* Integração nativa com .NET: O sistema McTech foi desenvolvido utilizando a plataforma .NET 6.0, que oferece suporte nativo e altamente otimizado para o SQL Server, garantindo que as operações de leitura e escrita no banco sejam realizadas de forma eficiente.
+* Integração nativa com .NET: O sistema McTech foi desenvolvido utilizando a plataforma .NET 6.0, que** oferece suporte nativo e altamente otimizado para o SQL Server**, garantindo que as operações de leitura e escrita no banco sejam realizadas de forma eficiente.
 
 * Capacidade de Escalabilidade e Desempenho: O SQL Server é amplamente reconhecido por sua capacidade de lidar com grandes volumes de dados e operações concorrentes, o que é fundamental para sistemas de gerenciamento de pedidos que podem crescer com o tempo, conforme o restaurante expande suas operações ou abre novas filiais.
 
