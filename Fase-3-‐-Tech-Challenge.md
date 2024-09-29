@@ -15,25 +15,27 @@ O **Microsoft SQL Server** foi escolhido como a plataforma de banco de dados par
 ## Modelagem de Dados e Melhorias
 Para modelar o banco de dados, utilizamos o conceito de entidades e relacionamentos. O objetivo foi criar uma estrutura que reflita corretamente as funcionalidades principais do sistema, como o gerenciamento de produtos, identificação de clientes e processamento de pedidos. Abaixo estão as principais entidades e suas relações:
 
+1. **Products (Products)**: Representa os produtos oferecidos, com atributos como Name, Value, Description, Image, Category e timestamps (CreatedDate, UpdatedDate). A relação primária é com OrderItems e CartItems.
+2. **Clients (Clients)**: Armazena informações dos clientes, como Name, Cpf, Email, com timestamps. Está relacionada diretamente com Orders, CartClients e Payments.
+3. **Orders (Pedidos)**: Representa um pedido, com o total (TotalAmount) e seu status (Status). Está relacionado a OrderItems e Clients.
+4. **OrderItems (Itens do Pedido)**: Conecta um produto a um pedido, com atributos como ProductName, Price, Quantity.
+5. **CartClients (Carrinho)**: Conecta clientes ao carrinho de compras, com AllValue representando o valor total do carrinho.
+6. **CartItems (Itens do Carrinho)**: Relaciona produtos ao carrinho de clientes, com a quantidade e os timestamps de criação/atualização.
+7. **Payments (Pagamentos)**: Relaciona um cliente e pedido ao pagamento, com informações como Method, Status, Notes, BillingName, BillingCnpj, entre outros.
+
 ![MER do Fiap McTech](https://github.com/Grupo-68-FIAP/Fiap.McTech/blob/feature/ajustes-fase3/mer-fiap-mctech.jpg)
 
-1. Products: Representa os produtos oferecidos, com atributos como Name, Value, Description, Image, Category e timestamps (CreatedDate, UpdatedDate). A relação primária é com OrderItems e CartItems.
-2. Clients: Armazena informações dos clientes, como Name, Cpf, Email, com timestamps. Está relacionada diretamente com Orders, CartClients e Payments.
-3. Orders: Representa um pedido, com o total (TotalAmount) e seu status (Status). Está relacionado a OrderItems e Clients.
-4. OrderItems: Conecta um produto a um pedido, com atributos como ProductName, Price, Quantity.
-5. CartClients: Conecta clientes ao carrinho de compras, com AllValue representando o valor total do carrinho.
-6. CartItems: Relaciona produtos ao carrinho de clientes, com a quantidade e os timestamps de criação/atualização.
-7. Payments: Relaciona um cliente e pedido ao pagamento, com informações como Method, Status, Notes, BillingName, BillingCnpj, entre outros.
 
 ### Entidades Principais
-* Clientes (Clients): Identificamos que "Clients" tem um papel central e pode se conectar com "Pedidos" (Orders) e "Pagamentos" (Payments). A chave primária é o Id.
-* Produtos (Products): Representa todos os produtos disponíveis, conectando-se a "Itens do Pedido" (OrderItems) e "Itens do Carrinho" (CartItems).
-* Pedidos (Orders): Reflete o que é comprado, com conexão direta a "Itens do Pedido" e "Clientes".
-* Pagamentos (Payments): Define o relacionamento financeiro, vinculado a um cliente e a um pedido.
+
+* **Clientes (Clients)**: Identificamos que "Clients" tem um papel central e pode se conectar com "Pedidos" (Orders) e "Pagamentos" (Payments). A chave primária é o Id.
+* **Produtos (Products)**: Representa todos os produtos disponíveis, conectando-se a "Itens do Pedido" (OrderItems) e "Itens do Carrinho" (CartItems).
+* **Pedidos (Orders)**: Reflete o que é comprado, com conexão direta a "Itens do Pedido" e "Clientes".
+* **Pagamentos (Payments)**: Define o relacionamento financeiro, vinculado a um cliente e a um pedido.
 
 ## Justificativa da Escolha pela Arquitetura Relacional
 
-Optar por um banco de dados relacional, como o SQL Server, é a escolha mais adequada para o sistema do Fiap McTech, considerando os requisitos de integridade e consistência das informações que o sistema deve garantir. Diferentemente de bases de dados NoSQL, que priorizam flexibilidade e escalabilidade horizontal, o sistema relacional oferece controle rigoroso sobre transações e a integridade referencial entre os dados.
+Optar por um banco de dados relacional, como o SQL Server, é a escolha mais adequada para o sistema do Fiap McTech, considerando os requisitos de **integridade e consistência** das informações que o sistema deve garantir. Diferentemente de bases de dados NoSQL, que priorizam flexibilidade e escalabilidade horizontal, o sistema relacional oferece controle rigoroso sobre transações e a integridade referencial entre os dados.
 
 Ademais, a escolha do SQL Server também foi motivada pelo suporte nativo a práticas de segurança, backups automáticos e facilidade de integração com ambientes .NET, o que simplifica o desenvolvimento, testes e manutenção do sistema como um todo.
 
