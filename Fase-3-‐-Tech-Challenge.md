@@ -1,3 +1,15 @@
+# Organização dos Repositórios
+Nesta terceira fase o projeto desenvolvido até o momento foi organizado em novos repositórios, onde cada novo repositório se torna responsável por uma área de entrega (WebAPI, Infra, DB, Lambda Function). Segue abaixo a relação dos projetos:
+1. [Lambda Function](https://github.com/Grupo-68-FIAP/Fiap.McTech.Lambda.Infra): Responsável por cadastrar os clientes assim que houver um registro no Cognito
+2. [McTech - API](https://github.com/Grupo-68-FIAP/Fiap.McTech): Aplicação (backend) escrita em dotnet 6
+3. [API Infra](https://github.com/Grupo-68-FIAP/Fiap.McTech.Api.Infra): Repositório para a infraestrutura como código da API para o projeto Fiap.McTech. Contempla também os serviços como API Gateway + Proxy e Cognito.
+4. [DB Infra](https://github.com/Grupo-68-FIAP/Fiap.McTech.Db.Infra): Repositório para a infraestrutura como código da base de dados para o projeto Fiap.McTech
+
+# Arquitetura
+A arquitetura se encontra na AWS e contempla todos os entregáveis para a fase 03 do projeto. Todos os códigos do Terraform foram desenvolvidos utilizando a conta AWS Academy, cuja conta possuí certas limitações, como por exemplo: [Terraform/Modules](https://developer.hashicorp.com/terraform/language/modules).
+
+![Arquitetura Fase 03](https://github.com/Grupo-68-FIAP/Fiap.McTech/blob/doc-update-readme/pos-fiap-fase03-arquitetura.jpg)
+
 # Justificativa Banco de Dados
 
 ## Introdução
@@ -34,3 +46,6 @@ Ademais, a escolha do SQL Server também foi motivada pelo suporte nativo a prá
 ## Conclusão
 
 O desenvolvimento do sistema McTech exigiu uma modelagem cuidadosa do banco de dados, e a escolha do Microsoft SQL Server como solução de armazenamento se mostrou a melhor opção para garantir integridade, segurança e escalabilidade. A modelagem proposta respeita os princípios de design de banco de dados relacional, assegurando que o sistema possa crescer e lidar com o aumento de volume de dados sem perder desempenho ou qualidade nas operações de negócio.
+
+# Vídeos
+https://www.youtube.com/watch?v=W7o6Jsb2EgE
