@@ -35,7 +35,7 @@ Para modelar o banco de dados, utilizamos o conceito de entidades e relacionamen
 6. **CartItems (Itens do Carrinho)**: Relaciona produtos ao carrinho de clientes, com a quantidade e os timestamps de criação/atualização.
 7. **Payments (Pagamentos)**: Relaciona um cliente e pedido ao pagamento, com informações como Method, Status, Notes, BillingName, BillingCnpj, entre outros.
 
-![MER do Fiap McTech](https://github.com/Grupo-68-FIAP/Fiap.McTech/blob/feature/ajustes-fase3/mer-fiap-mctech.jpg)
+![MER do Fiap McTech](https://github.com/Grupo-68-FIAP/Fiap.McTech/blob/master/mer-fiap-mctech.jpg)
 
 ## Justificativa da Escolha pela Arquitetura Relacional
 
